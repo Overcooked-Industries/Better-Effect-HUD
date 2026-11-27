@@ -16,7 +16,6 @@ import overcooked_industries.better_effect_hud.BetterEffectHud;
 import overcooked_industries.better_effect_hud.client.BetterEffectHudAlignment;
 import overcooked_industries.better_effect_hud.client.BetterEffectHudColorSetting;
 import overcooked_industries.better_effect_hud.client.BetterEffectHudConfig;
-import overcooked_industries.better_effect_hud.client.mixin.TabNavigationBarInvoker;
 import overcooked_industries.better_effect_hud.client.screens.config_tabs.BetterEffectHudAbstractTab;
 import overcooked_industries.better_effect_hud.client.screens.elements.*;
 
@@ -252,9 +251,9 @@ public abstract class BetterEffectHudAbstractScreen extends Screen {
         for (Tab tab : tabs) {
             newMenuTabButtons.add(new TabButton(tabManager, tab, tabSize, 24));
         }
-        List<Tab> tabNavigationTabs = new ArrayList<Tab>();
-        tabs.forEach(tabNavigationTabs::add);
-        TabNavigationBar newTabNavigationBar = TabNavigationBarInvoker.init(0, tabManager, tabNavigationTabs);
+
+        List<Tab> tabNavigationTabs = new ArrayList<>(tabs);
+        TabNavigationBar newTabNavigationBar = new TabNavigationBar(0, tabManager, tabNavigationTabs);
         newTabNavigationBar.selectTab(initialTab, false);
         return newTabNavigationBar;
     }

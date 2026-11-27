@@ -1,2 +1,2 @@
-classTweaker  v1  named
-accessible class net/minecraft/client/gui/components/tabs/TabNavigationBar
+classTweaker v1 named
+accessible method net/minecraft/client/gui/components/tabs/TabNavigationBar <init> (ILnet/minecraft/client/gui/components/tabs/TabManager;Ljava/lang/Iterable;)V
